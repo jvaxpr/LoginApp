@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+.git/
+.gitignore
+docs/
+README.md
+*.zip
+*.user

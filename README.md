@@ -1,48 +1,125 @@
-# Prueba Técnica – Gestión de Usuarios (Login, Activación, Bloqueo, Sesión)
+# Sistema de Gestión de Usuarios — Versión Docker
 
-Proyecto ASP.NET Core MVC que implementa el flujo de autenticación diseñado en Figma:
-activación de cuenta → login con DNI/CE → control de intentos fallidos → bloqueo temporal
-→ perfil de usuario → control de inactividad (20 min).
+> 🐳 Estás en la rama **`docker`**. Levanta todo el proyecto (app + base de
+> datos) con un solo comando, sin instalar SQL Server ni .NET SDK.
+>
+> ¿Buscas la versión sin contenedores (para correr con Visual Studio /
+> `dotnet run` directamente)? Está en la rama
+> [`main`](../../tree/main) de este mismo repositorio.
 
-## 1. Stack
+---
 
-- ASP.NET Core MVC (.NET 6/7/8 — cualquiera de estas versiones funciona sin cambios)
-- Vistas Razor (`.cshtml`) + Bootstrap 5 + Bootstrap Icons (vía CDN)
-- SQL Server (ADO.NET puro con `Microsoft.Data.SqlClient`, sin ORM)
-- JavaScript vanilla para las interacciones de cliente
+## 1. Requisitos
 
-## 2. Cómo montarlo en Visual Studio Code
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado y corriendo (Windows, Mac o Linux)
 
-1. Crea un proyecto vacío:
-   ```
-   dotnet new mvc -n LoginApp
-   ```
-2. Copia todos los archivos de este paquete dentro del proyecto generado,
-   reemplazando `Program.cs` y `appsettings.json` por los incluidos aquí
-   (o fusiona manualmente la sección de `Session` si ya tienes tu propio `Program.cs`).
-3. Instala el paquete de acceso a datos:
-   ```
-   dotnet add package Microsoft.Data.SqlClient
-   ```
-4. Ajusta la cadena de conexión en `appsettings.json` según tu instancia local de SQL Server.
-5. Ejecuta el script `Database/01_CreateUsuariosTable.sql` en SQL Server Management Studio
-   (o `sqlcmd`) para crear la base de datos `GestionUsuariosDB`, la tabla `Usuarios`
-   y los 2 usuarios de prueba.
-6. `dotnet run` y abre `https://localhost:xxxx/Login`.
+Nada más. No necesitas SQL Server, ni el SDK de .NET, ni ejecutar ningún script manualmente.
 
-### Usuario de prueba (cuenta ya activada)
+## 2. Cómo levantarlo
 
-| Campo         | Valor         |
-|---------------|---------------|
-| Usuario       | `46844596`    |
-| Contraseña    | `Ceplan2026*` |
+```bash
+git clone <url-de-este-repositorio>
+cd LoginApp
+git checkout docker
+docker compose up --build
+```
 
-### Usuario de prueba (cuenta pendiente de activar)
+La primera vez tarda unos minutos (descarga las imágenes base y compila el
+proyecto). Vas a ver en la consola algunos reintentos de conexión mientras el
+contenedor de SQL Server termina de arrancar — es normal, apenas esté listo
+la propia aplicación crea la base de datos, la tabla y los usuarios de
+prueba automáticamente.
 
-Visita `/Login/ActivarCuenta/2` para simular el flujo de activación
-(usuario `70012345`, misma contraseña `Ceplan2026*`).
+Cuando la consola muestre:
+```
+loginapp-web  | info: Program[0]
+loginapp-web  |       Base de datos 'GestionUsuariosDB' verificada/creada correctamente.
+```
 
-## 3. Reglas de negocio implementadas
+Abre: **http://localhost:5000**
+
+## 3. Usuario de prueba
+
+| Campo | Valor |
+|---|---|
+| Usuario | `46844596` |
+| Contraseña | `Ceplan2026*` |
+
+También existe un segundo usuario (`70012345`) sin activar, para probar el
+flujo de activación de cuenta en `http://localhost:5000/Login/ActivarCuenta/2`.
+
+## 4. Comandos útiles
+
+```bash
+docker compose down       # apaga los contenedores (conserva los datos)
+docker compose up         # los vuelve a levantar sin recompilar
+docker compose down -v    # apaga y borra también los datos de SQL Server
+```
+
+---
+
+## 5. Arquitectura del proyecto (patrón MVC)
+
+El proyecto sigue el patrón **Model-View-Controller**, que separa
+responsabilidades en 3 capas:
+
+| Capa | Ejemplo | Responsabilidad |
+|---|---|---|
+| **Model** | `Models/Usuario.cs` | Representa los datos: qué es un usuario |
+| **Controller** | `Controllers/LoginController.cs` | Contiene la lógica de negocio: qué pasa al hacer login |
+| **View** | `Views/Login/Index.cshtml` | Lo que ve el usuario: HTML + Bootstrap (Razor) |
+
+## 6. Estructura de archivos y qué hace cada uno
+
+```
+LoginApp/
+├── Dockerfile                     # Build multi-etapa de la imagen de la app
+├── docker-compose.yml             # Orquesta el contenedor de la app + SQL Server
+├── Program.cs                     # Arranque de la app: servicios, sesión, rutas
+│                                     e inicialización automática de la BD
+├── Database/
+│   └── 01_CreateUsuariosTable.sql # Script SQL de referencia (equivalente
+│                                     a lo que hace DbInitializer.cs en Docker)
+├── Data/
+│   └── DbInitializer.cs           # Crea la BD/tabla/usuarios semilla al
+│                                     arrancar el contenedor, con reintentos
+├── Models/
+│   ├── Usuario.cs                 # Entidad que representa una fila de Usuarios
+│   └── LoginViewModel.cs          # Datos que viajan desde el formulario de login
+├── Helpers/
+│   └── PasswordHelper.cs          # Hashing y verificación de contraseñas (SHA-256)
+├── Controllers/
+│   ├── LoginController.cs         # Árbol de decisión completo del login:
+│   │                                 bloqueo → credenciales → intentos fallidos
+│   └── UsuarioController.cs       # Página protegida "Perfil de usuario"
+├── Views/
+│   ├── Shared/
+│   │   ├── _AuthLayout.cshtml         # Layout para Login/Activación/Bloqueo
+│   │   ├── _MainLayout.cshtml         # Layout para páginas con sesión iniciada
+│   │   └── _SesionExpirandoModal.cshtml # Modal de aviso de expiración de sesión
+│   ├── Login/
+│   │   ├── Index.cshtml               # Formulario de login (DNI/CE, usuario, password)
+│   │   ├── ActivarCuenta.cshtml        # Pantalla de bienvenida (activación)
+│   │   └── CuentaBloqueada.cshtml       # Pantalla de bloqueo temporal
+│   └── Usuario/
+│       └── Perfil.cshtml               # Datos del usuario autenticado
+├── wwwroot/
+│   ├── css/site-custom.css         # Paleta y estilos fieles al diseño de Figma
+│   └── js/
+│       ├── login.js                # Mostrar/ocultar password, tabs DNI/CE
+│       └── session-manager.js      # Control de inactividad + modal de expiración
+└── appsettings.json                 # Cadena de conexión (sobrescrita por Docker
+                                        vía variable de entorno, ver docker-compose.yml)
+```
+
+**Cómo fluye todo junto:** el navegador pide una vista → el `Controller`
+correspondiente consulta o actualiza la base de datos a través de sus
+métodos privados (ADO.NET puro, sin ORM) → arma los datos y se los pasa a la
+`View` → la vista los pinta con Razor + Bootstrap → el JavaScript en
+`wwwroot` maneja lo que pasa después sin recargar la página (mostrar/ocultar
+contraseña, cuenta regresiva de sesión).
+
+## 7. Reglas de negocio implementadas
 
 | Regla | Implementación |
 |---|---|
@@ -54,48 +131,24 @@ Visita `/Login/ActivarCuenta/2` para simular el flujo de activación
 | Aviso antes de expirar | Modal con cuenta regresiva de 60 segundos, con botón "Extender sesión" |
 | Activación de cuenta | `GET /Login/ActivarCuenta/{id}` marca `CuentaActivada = 1` y muestra la bienvenida |
 
-## 4. Supuestos tomados (no explícitos en las capturas)
+## 8. Diferencias técnicas frente a la rama `main`
 
-Estos valores no estaban escritos literalmente en todas las capturas y se
-tomaron como supuestos razonables; son fácilmente ajustables cambiando las
-constantes en `LoginController.cs` y `session-manager.js`:
+| Aspecto | Rama `main` | Rama `docker` |
+|---|---|---|
+| Base de datos | SQL Server instalado localmente | Contenedor `mcr.microsoft.com/mssql/server:2022-latest` |
+| Creación de tablas | Ejecutar `01_CreateUsuariosTable.sql` manualmente | Automática, vía `Data/DbInitializer.cs` al arrancar |
+| Cadena de conexión | `appsettings.json` (editada a mano por el desarrollador) | Variable de entorno en `docker-compose.yml` |
+| HTTPS | Habilitado (`UseHttpsRedirection`) | Deshabilitado — el contenedor expone HTTP simple en el puerto 8080 (para producción real se recomienda un reverse proxy con TLS delante) |
 
-- **Duración del aviso de expiración de sesión**: se fijó en 60 segundos
-  (la captura mostraba un momento intermedio de la cuenta regresiva, "49 segundos").
-- **Envío de correo al bloquear la cuenta** (nota "N2" vista en el diagrama):
-  se dejó un comentario `TODO` en `LoginController.cs` en el punto exacto donde
-  debería dispararse ese correo (no se implementó el envío real de SMTP porque
-  no se especificó proveedor/plantilla).
-- El hashing de contraseña usa SHA-256 simple (sin salt) para no depender de
-  paquetes NuGet adicionales. **En un entorno productivo real se recomienda
-  ASP.NET Core Identity o BCrypt.Net.**
+## 9. Supuestos técnicos tomados
 
-## 5. Estructura de archivos
-
-```
-LoginApp/
-├── Program.cs
-├── appsettings.json
-├── Database/01_CreateUsuariosTable.sql
-├── Models/
-│   ├── Usuario.cs
-│   └── LoginViewModel.cs
-├── Helpers/PasswordHelper.cs
-├── Controllers/
-│   ├── LoginController.cs
-│   └── UsuarioController.cs
-├── Views/
-│   ├── Shared/_AuthLayout.cshtml
-│   ├── Shared/_MainLayout.cshtml
-│   ├── Shared/_SesionExpirandoModal.cshtml
-│   ├── Login/Index.cshtml
-│   ├── Login/ActivarCuenta.cshtml
-│   ├── Login/CuentaBloqueada.cshtml
-│   └── Usuario/Perfil.cshtml
-├── wwwroot/css/site-custom.css
-├── wwwroot/js/login.js
-├── wwwroot/js/session-manager.js
-└── docs/
-    ├── guion-video.md
-    └── resumen-tecnico.md
-```
+- **Duración del aviso de expiración de sesión**: se fijó en 60 segundos.
+- **Envío de correo al bloquear la cuenta** (nota "N2" del diagrama original):
+  queda un `TODO` en `LoginController.cs`; no se implementó SMTP real porque
+  no se especificó proveedor ni plantilla.
+- El hashing de contraseña usa **SHA-256 simple (sin salt)** para no
+  depender de paquetes NuGet adicionales. En un entorno productivo real se
+  recomienda ASP.NET Core Identity o BCrypt.Net.
+- La contraseña del usuario `sa` de SQL Server está escrita directamente en
+  `docker-compose.yml` por simplicidad de la prueba técnica; en un proyecto
+  real iría en un archivo `.env` excluido del control de versiones.
