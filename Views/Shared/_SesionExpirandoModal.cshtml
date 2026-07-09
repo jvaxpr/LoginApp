@@ -1,0 +1,21 @@
+<div class="modal fade" id="modalSesionExpirando" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-4">
+                <i class="bi bi-exclamation-circle-fill text-warning fs-1 mb-3"></i>
+                <p class="mb-1">Su sesión está a punto de expirar.</p>
+                <p class="mb-0">
+                    Por seguridad, su sesión expira en
+                    <strong id="segundosRestantes">60</strong> segundos.
+                    Para continuar, seleccione "Extender sesión".
+                </p>
+            </div>
+            <div class="modal-footer justify-content-center border-0 pb-4">
+                <button type="button" class="btn btn-primary px-4" id="btnExtenderSesion">Extender sesión</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Formulario oculto usado por session-manager.js para cerrar sesion cuando expira el conteo -->
+<form id="formCerrarSesion" asp-controller="Usuario" asp-action="CerrarSesion" method="post" class="d-none"></form>

@@ -1,0 +1,85 @@
+@model LoginApp.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+    Layout = "_AuthLayout";
+}
+
+<div class="login-card shadow-sm">
+    <div class="card-body p-4">
+
+        <ul class="nav nav-pills nav-fill tipo-doc-tabs mb-4" id="tipoDocTabs">
+            <li class="nav-item">
+                <button type="button" class="nav-link active" data-tipo="DNI">DNI</button>
+            </li>
+            <li class="nav-item">
+                <button type="button" class="nav-link" data-tipo="CE">CE</button>
+            </li>
+        </ul>
+
+        <form asp-controller="Login" asp-action="Index" method="post" novalidate>
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="TipoDocumento" id="TipoDocumento" />
+
+            <div class="mb-3">
+                <label asp-for="NombreUsuario" class="form-label fw-semibold">Usuario</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-person-fill"></i></span>
+                    <input asp-for="NombreUsuario" class="form-control" placeholder="Ingresar usuario" autocomplete="username" />
+                </div>
+                @if (ViewBag.ErrorUsuario != null)
+                {
+                    <div class="text-danger small mt-1">@ViewBag.ErrorUsuario</div>
+                }
+                <span asp-validation-for="NombreUsuario" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Password" class="form-label fw-semibold">Contraseña</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-lock-fill"></i></span>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Ingresar contraseña" id="passwordInput" autocomplete="current-password" />
+                    <span class="input-group-text bg-white" role="button" id="togglePassword"><i class="bi bi-eye-fill"></i></span>
+                </div>
+                @if (ViewBag.ErrorPassword != null)
+                {
+                    <div class="text-danger small mt-1">@ViewBag.ErrorPassword</div>
+                }
+                @if (ViewBag.Advertencia != null)
+                {
+                    <div class="text-warning small mt-1">@ViewBag.Advertencia</div>
+                }
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4 text-end">
+                <a href="#" class="small link-primary text-decoration-none">¿Olvidó su contraseña?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Ingresar</button>
+        </form>
+
+        <div class="d-flex align-items-center gap-2 mt-4 pt-3 border-top soporte-box">
+            <i class="bi bi-headset fs-4"></i>
+            <small>¿Necesita ayuda? <a href="#" class="text-decoration-none">contacte con el área de soporte.</a></small>
+        </div>
+    </div>
+</div>
+
+@if (ViewBag.SesionExpirada != null)
+{
+    <div class="toast-alert-fixed alert alert-primary d-flex align-items-start" role="alert" id="toastSesionExpirada">
+        <i class="bi bi-info-circle-fill me-2 mt-1"></i>
+        <div>@ViewBag.SesionExpirada</div>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/login.js"></script>
+    <script>
+        // Oculta el toast de "sesión expirada" automáticamente luego de unos segundos
+        setTimeout(function () {
+            const toast = document.getElementById('toastSesionExpirada');
+            if (toast) toast.style.display = 'none';
+        }, 6000);
+    </script>
+}

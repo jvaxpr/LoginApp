@@ -1,0 +1,40 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/LoginApp/css/site-custom.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site-custom.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-3VebuLhYPR9f\u002BzaScE6GsQKIu/227uNgVIyhCLOYSd0="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1838"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00223VebuLhYPR9f\u002BzaScE6GsQKIu/227uNgVIyhCLOYSd0=\u0022"},{"Name":"Last-Modified","Value":"Thu, 09 Jul 2026 04:42:43 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/LoginApp/css/site-custom.hvb7w8ughp.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site-custom.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"hvb7w8ughp"},{"Name":"integrity","Value":"sha256-3VebuLhYPR9f\u002BzaScE6GsQKIu/227uNgVIyhCLOYSd0="},{"Name":"label","Value":"_content/LoginApp/css/site-custom.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1838"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00223VebuLhYPR9f\u002BzaScE6GsQKIu/227uNgVIyhCLOYSd0=\u0022"},{"Name":"Last-Modified","Value":"Thu, 09 Jul 2026 04:42:43 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/LoginApp/js/login.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\login.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-ldLsMyM1htiDd\u002B4pI1QOmOxPc2hWdjxabRdHuINcYIY="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1173"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022ldLsMyM1htiDd\u002B4pI1QOmOxPc2hWdjxabRdHuINcYIY=\u0022"},{"Name":"Last-Modified","Value":"Thu, 09 Jul 2026 04:42:49 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/LoginApp/js/login.vzilml9kwb.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\login.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"vzilml9kwb"},{"Name":"integrity","Value":"sha256-ldLsMyM1htiDd\u002B4pI1QOmOxPc2hWdjxabRdHuINcYIY="},{"Name":"label","Value":"_content/LoginApp/js/login.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1173"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022ldLsMyM1htiDd\u002B4pI1QOmOxPc2hWdjxabRdHuINcYIY=\u0022"},{"Name":"Last-Modified","Value":"Thu, 09 Jul 2026 04:42:49 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/LoginApp/js/session-manager.8dln0r59hc.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\session-manager.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"8dln0r59hc"},{"Name":"integrity","Value":"sha256-FFiT0GZu1ubIpVF7u2tV2iAAcJ\u002BphOJj/gYZ9gDTgLI="},{"Name":"label","Value":"_content/LoginApp/js/session-manager.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"3318"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022FFiT0GZu1ubIpVF7u2tV2iAAcJ\u002BphOJj/gYZ9gDTgLI=\u0022"},{"Name":"Last-Modified","Value":"Thu, 09 Jul 2026 04:43:03 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/LoginApp/js/session-manager.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\session-manager.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-FFiT0GZu1ubIpVF7u2tV2iAAcJ\u002BphOJj/gYZ9gDTgLI="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"3318"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022FFiT0GZu1ubIpVF7u2tV2iAAcJ\u002BphOJj/gYZ9gDTgLI=\u0022"},{"Name":"Last-Modified","Value":"Thu, 09 Jul 2026 04:43:03 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>
