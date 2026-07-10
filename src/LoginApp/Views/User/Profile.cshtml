@@ -1,0 +1,94 @@
+@model LoginApp.Models.ApplicationUser
+@{
+    ViewData["Title"] = "Perfil de usuario";
+    Layout = "_MainLayout";
+}
+
+<h4 class="mb-4">Perfil de usuario</h4>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="rounded-circle bg-secondary bg-opacity-25 d-flex align-items-center justify-content-center" style="width:56px;height:56px;">
+                <i class="bi bi-person-fill fs-3 text-secondary"></i>
+            </div>
+            <div>
+                <div class="fw-bold">
+                    @Model.PaternalSurname @Model.MaternalSurname, @Model.FirstName
+                    <span class="badge bg-success ms-1">@Model.Status</span>
+                </div>
+                <div class="text-muted small">@Model.JobTitle</div>
+                <div class="text-muted small">@Model.Organization</div>
+            </div>
+        </div>
+
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item"><a class="nav-link active" href="#">Información básica</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Responsabilidades</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Historial de responsabilidades</a></li>
+        </ul>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Nombres</label>
+                <input class="form-control" value="@Model.FirstName" readonly />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Primer Apellido</label>
+                <input class="form-control" value="@Model.PaternalSurname" readonly />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Segundo Apellido</label>
+                <input class="form-control" value="@Model.MaternalSurname" readonly />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Tipo de Documento de Identidad</label>
+                <input class="form-control" value="@Model.DocumentType" readonly />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">N° de Documento</label>
+                <input class="form-control" value="@Model.DocumentNumber" readonly />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Fecha de nacimiento</label>
+                <input class="form-control" value="@(Model.BirthDate?.ToString("dd/MM/yyyy"))" readonly />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Nacionalidad</label>
+                <input class="form-control" value="@Model.Nationality" readonly />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Sexo</label>
+                <input class="form-control" value="@Model.Gender" readonly />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Correo electrónico principal</label>
+                <input class="form-control" value="@Model.PrimaryEmail" readonly />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Correo electrónico secundario (Opcional)</label>
+                <input class="form-control" value="@Model.SecondaryEmail" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Teléfono Móvil</label>
+                <input class="form-control" value="@Model.MobilePhone" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Teléfono secundario (Opcional)</label>
+                <input class="form-control" value="@Model.SecondaryPhone" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Tipo de Contratación</label>
+                <input class="form-control" value="@Model.ContractType" readonly />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Fecha de contratación</label>
+                <input class="form-control" value="@(Model.HireDate?.ToString("dd/MM/yyyy"))" readonly />
+            </div>
+        </div>
+    </div>
+</div>

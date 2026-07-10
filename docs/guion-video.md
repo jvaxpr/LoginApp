@@ -15,11 +15,12 @@ Fallidas) del diagrama, y `EstaBloqueado` + `FechaBloqueo` permiten calcular
 si el bloqueo de 15 minutos sigue vigente."
 
 **0:45 – 1:15 — Lógica de login**
-"En el `LoginController`, el método POST replica exactamente el árbol de
-decisión del Figma: primero valida si la cuenta está bloqueada, luego si las
-credenciales son correctas, y si no lo son, incrementa el contador. Al 3er y
-4to intento muestro una advertencia, y al 5to bloqueo la cuenta y redirijo a
-la pantalla de bloqueo, igual que en el diseño."
+"En el `AccountController`, el método POST delega en `AuthService` la
+validación completa del árbol de decisión del Figma: primero revisa si la
+cuenta está bloqueada, luego si las credenciales son correctas, y si no lo
+son, incrementa el contador. Al 3er y 4to intento muestro una advertencia, y
+al 5to bloqueo la cuenta y redirijo a la pantalla de bloqueo, igual que en el
+diseño."
 
 **1:15 – 1:40 — Control de sesión**
 "Para la inactividad, configuré `IdleTimeout` de 20 minutos en el servidor y,

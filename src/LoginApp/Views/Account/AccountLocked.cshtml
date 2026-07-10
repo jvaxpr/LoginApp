@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Cuenta bloqueada";
+    Layout = "_AuthLayout";
+}
+
+<div class="locked-card text-center shadow-sm">
+    <div class="card-body p-5">
+        <div class="locked-icon mb-3">
+            <i class="bi bi-headset"></i>
+        </div>
+        <h3 class="fw-bold mb-3">Cuenta bloqueada temporalmente</h3>
+        <p class="text-muted mb-0">
+            Has excedido el número máximo de intentos fallidos (5).
+            Por seguridad, tu cuenta ha sido bloqueada durante 15 minutos.
+            Intenta nuevamente más tarde.
+        </p>
+    </div>
+</div>

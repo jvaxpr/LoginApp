@@ -1,0 +1,4 @@
+src/LoginApp/bin/
+src/LoginApp/obj/
+.vs/
+*.user
