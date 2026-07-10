@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Activación de cuenta";
+    Layout = "_AuthLayout";
+}
+
+<div class="activation-card text-center shadow-sm">
+    <div class="card-body p-5">
+        <div class="activation-icon mb-3">
+            <i class="bi bi-rocket-takeoff-fill"></i>
+        </div>
+        <h2 class="fw-bold mb-3">¡Bienvenida, @ViewBag.FirstNameOnly!</h2>
+        <p class="mb-1">Su cuenta en el aplicativo X está activada.</p>
+        <p class="mb-4">Ya puede iniciar sesión.</p>
+        <a asp-controller="Account" asp-action="Index" class="btn btn-primary px-4 py-2 fw-semibold">Iniciar sesión</a>
+    </div>
+</div>

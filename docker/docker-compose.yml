@@ -1,0 +1,34 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: loginapp-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Ceplan2026*Docker"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    restart: unless-stopped
+
+  webapp:
+    build:
+      # El contexto es la carpeta del proyecto .NET (src/LoginApp), no la
+      # raíz del repo — así el .dockerignore y los COPY del Dockerfile
+      # siguen funcionando igual que antes, solo que un nivel más adentro.
+      context: ../src/LoginApp
+      # El Dockerfile vive en /docker (junto a este archivo), fuera del
+      # contexto de build; la ruta es relativa al "context" de arriba.
+      dockerfile: ../../docker/Dockerfile
+    container_name: loginapp-web
+    depends_on:
+      - sqlserver
+    ports:
+      - "5000:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=GestionUsuariosDB;User Id=sa;Password=Ceplan2026*Docker;TrustServerCertificate=True;"
+    restart: unless-stopped
+
+volumes:
+  sqlserver_data:
